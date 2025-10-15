@@ -9,6 +9,7 @@ struct Product {
     int category;
     string category_name;
     double price;
+    int amount = 100; // Default amount
 };
 int main() {
     cout <<"====All Categories Menu====" << endl;
@@ -54,20 +55,10 @@ int main() {
     // Add the new product to the catalogue
     int new_product_id = product_catalogue.size() + 1;
     product_catalogue.push_back({new_product_id, new_product_name, new_product_category, new_product_category_name, new_product_price});
-
     
-
     cout << "New product added successfully!" << endl;
-
-    for (const auto& item : product_catalogue) {
-        cout << "ID: " << item.id
-             << " | Name: " << item.name
-             << " | Category Name: " << item.category_name
-             << " | Price: $" << item.price
-             << endl;
+    for (int i = 0; i < product_catalogue.size(); i++){
+             cout << "ID: " << product_catalogue[i].id << ", Name: " << product_catalogue[i].name << ", Category: " << product_catalogue[i].category_name << ", Price: $" << product_catalogue[i].price << ", Amount: " << product_catalogue[i].amount << endl;
     }
-
-
     return 0;
-
 }

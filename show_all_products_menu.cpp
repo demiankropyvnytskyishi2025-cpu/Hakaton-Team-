@@ -7,7 +7,9 @@ struct Product {
     int id;
     string name;
     int category;
+    string category_name;
     double price;
+    int amount = 100; // Default amount
 };
 
 int main() {
@@ -16,18 +18,18 @@ int main() {
     cout << "2. Clothing" << endl;
     cout << "3. Home & Kitchen" << endl;
     vector<Product> product_catalogue = {
-        {1, "Smartphone", 1, 699.99},
-        {2, "Laptop", 1, 999.99},
-        {3, "Tablet", 1, 499.99},
-        {4, "Smartwatch", 1, 199.99},
-        {5, "Jeans", 2, 49.99},
-        {6, "T-Shirt", 2, 19.99},
-        {7, "Shirt", 2, 14.99},
-        {8, "Jacket", 2, 14.99},
-        {9, "Blender", 3, 89.99},
-        {10, "Cookware Set", 3, 129.99},
-        {11, "Toaster", 3, 29.99},
-        {12, "Microwave", 3, 99.99}
+        {1, "Smartphone", 1, "Electronics", 699.99},
+        {2, "Laptop", 1,"Electronics", 999.99},
+        {3, "Tablet", 1,"Electronics", 499.99},
+        {4, "Smartwatch", 1,"Electronics", 199.99},
+        {5, "Jeans", 2,"Clothing", 49.99},
+        {6, "T-Shirt", 2,"Clothing", 19.99},
+        {7, "Shirt", 2,"Clothing", 14.99},
+        {8, "Jacket", 2,"Clothing", 14.99},
+        {9, "Blender", 3,"Home & Kitchen", 89.99},
+        {10, "Cookware Set", 3,"Home & Kitchen", 129.99},
+        {11, "Toaster", 3,"Home & Kitchen", 29.99},
+        {12, "Microwave", 3,"Home & Kitchen", 99.99}
     };
 
     int category_choice;
@@ -35,7 +37,7 @@ int main() {
     cin >> category_choice;
     for (int i = 0; i < product_catalogue.size(); i++) {
         if (product_catalogue[i].category == category_choice) {
-            cout << "ID: " << product_catalogue[i].id << ", Name: " << product_catalogue[i].name << ", Price: $" << product_catalogue[i].price << endl;
+            cout << "ID: " << product_catalogue[i].id << ", Name: " << product_catalogue[i].name << ", Price: $" << product_catalogue[i].price << ", Amount: " << product_catalogue[i].amount << endl;
         }
     }
     return 0;

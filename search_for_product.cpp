@@ -12,10 +12,6 @@ struct Product {
     int amount = 100; // Default amount
 };
 int main() {
-    cout <<"====All Categories Menu====" << endl;
-    cout << "1. Electronics" << endl;
-    cout << "2. Clothing" << endl;
-    cout << "3. Home & Kitchen" << endl;
     vector<Product> product_catalogue = {
         {1, "Smartphone", 1, "Electronics", 699.99},
         {2, "Laptop", 1,"Electronics", 999.99},
@@ -31,27 +27,25 @@ int main() {
         {12, "Microwave", 3,"Home & Kitchen", 99.99}
     };
 
-    cout<<"what product are you looking for?"<<endl;
+    cout << "What product are you looking for?" << endl;
     string search_name;
-    cin>>search_name;
-    for (auto& item : product_catalogue) {
-        if (item.name == search_name) {
-            cout 
-                 << " | Name: " << item.name
-                 << " | Category: " << item.category_name
-                 << " | Price: $" << item.price
-                 << " | Amount: " << item.amount
-                 << endl;
-                cout << "do you want to buy it? (1 for yes, 0 for no)" << endl;
+    cin >> search_name;
+    for (int i = 0; i < product_catalogue.size(); i++) {
+        if (product_catalogue[i].name == search_name) {
+            cout << "ID: " << product_catalogue[i].id << ", Name: " << product_catalogue[i].name << ", Price: $" << product_catalogue[i].price << ", Amount: " << product_catalogue[i].amount << endl;
+        
+        cout << "Do you want to buy it? (1 for yes, 0 for no)" << endl;
                 int buy_choice;
                 cin >> buy_choice;
                 if (buy_choice == 1) {
                     cout << "Thank you for your purchase!" << endl;
-                    item.amount -= 1;
+                    product_catalogue[i].amount -= 1;
+                    
                 } else {
                     cout << "Maybe next time!" << endl;
+                    
                 }
-        }
+            }
     }
    
     return 0;

@@ -1,5 +1,5 @@
 #include <iostream>
-#include "xyi.cpp"
+
 using namespace std;
 int main() {
     cout << "====Choose an option====" << endl;
@@ -15,7 +15,7 @@ int main() {
         } else if (choice == 2) {
             cout << "You are a User" << endl;
         } else if (choice == 0) {
-            cout << "Exiting..." << endl;
+            cout << "Exiting..." << endl; 
         } else {
             cout << "Invalid choice, please try again." << endl;
         }
