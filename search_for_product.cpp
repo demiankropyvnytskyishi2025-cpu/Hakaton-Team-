@@ -11,6 +11,7 @@ struct Product {
     double price;
     int amount = 100; // Default amount
 };
+
 int main() {
     vector<Product> product_catalogue = {
         {1, "Smartphone", 1, "Electronics", 699.99},

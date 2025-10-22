@@ -12,6 +12,7 @@ struct Product {
     int amount = 100; // Default amount
 };
 
+
 int main() {
     cout <<"====All Categories Menu====" << endl;
     cout << "1. Electronics" << endl;
